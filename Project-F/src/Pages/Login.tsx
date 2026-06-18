@@ -73,3 +73,125 @@ function Login() {
 }
 
 export default Login
+
+/*import React from "react";
+import { View, Text, TextInput, TouchableOpacity } from "react-native";
+import { useForm, Controller } from "react-hook-form";
+import axios from "axios";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useDispatch } from "react-redux";
+import { setToken } from "../Store/authSlice";
+import { useNavigation } from "@react-navigation/native";
+
+type FormData = {
+  email: string;
+  password: string;
+};
+
+export default function Login() {
+  const dispatch = useDispatch();
+  const navigation = useNavigation<any>();
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<FormData>();
+
+  const onSubmit = async (data: FormData) => {
+    try {
+      const response = await axios.post(
+        "http://YOUR_IP:3000/login",
+        data
+      );
+
+      await AsyncStorage.setItem("token", response.data.token);
+
+      dispatch(setToken(response.data.token));
+
+      navigation.navigate("Task");
+    } catch (err: any) {
+      console.log(err.message);
+    }
+  };
+
+  return (
+    <View className="flex-1 justify-center items-center bg-white px-5">
+      <View className="w-full max-w-sm border border-gray-300 rounded-3xl p-6">
+
+        <Controller
+          control={control}
+          name="email"
+          rules={{
+            required: "Email is required",
+            pattern: {
+              value: /^\S+@\S+\.\S+$/,
+              message: "Invalid Email",
+            },
+          }}
+          render={({ field: { onChange, value } }) => (
+            <TextInput
+              placeholder="Email"
+              value={value}
+              onChangeText={onChange}
+              className="border border-gray-300 rounded-lg p-3 mb-2"
+              keyboardType="email-address"
+              autoCapitalize="none"
+            />
+          )}
+        />
+        {errors.email && (
+          <Text className="text-red-500 mb-2">
+            {errors.email.message}
+          </Text>
+        )}
+
+        <Controller
+          control={control}
+          name="password"
+          rules={{
+            required: "Password is required",
+            minLength: {
+              value: 8,
+              message: "Minimum 8 characters",
+            },
+          }}
+          render={({ field: { onChange, value } }) => (
+            <TextInput
+              placeholder="Password"
+              value={value}
+              onChangeText={onChange}
+              secureTextEntry
+              className="border border-gray-300 rounded-lg p-3 mb-2"
+            />
+          )}
+        />
+        {errors.password && (
+          <Text className="text-red-500 mb-2">
+            {errors.password.message}
+          </Text>
+        )}
+
+        <TouchableOpacity
+          onPress={handleSubmit(onSubmit)}
+          disabled={isSubmitting}
+          className="bg-black rounded-full p-4 mt-2"
+        >
+          <Text className="text-white text-center font-semibold">
+            {isSubmitting ? "Logging In..." : "Login"}
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <TouchableOpacity
+        onPress={() => navigation.navigate("Register")}
+        className="bg-indigo-600 rounded-xl px-5 py-3 mt-6"
+      >
+        <Text className="text-white font-semibold">
+          Go to Register
+        </Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+*/
