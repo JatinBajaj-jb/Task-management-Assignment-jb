@@ -280,3 +280,129 @@ const Task = () => {
     );
 }
 export default Task
+
+/*
+    import React, { useState } from "react";
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  FlatList,
+} from "react-native";
+
+export default function Task() {
+  const [tasks, setTasks] = useState([
+    {
+      id: "1",
+      title: "Learn React Native",
+      desc: "Build a task app",
+    },
+  ]);
+
+  const [title, setTitle] = useState("");
+  const [desc, setDesc] = useState("");
+
+  const createTask = () => {
+    if (!title || !desc) return;
+
+    setTasks([
+      ...tasks,
+      {
+        id: Date.now().toString(),
+        title,
+        desc,
+      },
+    ]);
+
+    setTitle("");
+    setDesc("");
+  };
+
+  const deleteTask = (id: string) => {
+    setTasks(tasks.filter((task) => task.id !== id));
+  };
+
+  return (
+    <View style={{ flex: 1, padding: 20 }}>
+
+      <Text style={{ fontSize: 28, fontWeight: "bold", marginBottom: 20 }}>
+        Task Dashboard
+      </Text>
+
+      <TextInput
+        placeholder="Task Title"
+        value={title}
+        onChangeText={setTitle}
+        style={{
+          borderWidth: 1,
+          marginBottom: 10,
+          padding: 10,
+          borderRadius: 8,
+        }}
+      />
+
+      <TextInput
+        placeholder="Task Description"
+        value={desc}
+        onChangeText={setDesc}
+        style={{
+          borderWidth: 1,
+          marginBottom: 10,
+          padding: 10,
+          borderRadius: 8,
+        }}
+      />
+
+      <TouchableOpacity
+        onPress={createTask}
+        style={{
+          backgroundColor: "blue",
+          padding: 12,
+          borderRadius: 8,
+          marginBottom: 20,
+        }}
+      >
+        <Text style={{ color: "white", textAlign: "center" }}>
+          Create Task
+        </Text>
+      </TouchableOpacity>
+
+      <FlatList
+        data={tasks}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View
+            style={{
+              borderWidth: 1,
+              padding: 15,
+              borderRadius: 10,
+              marginBottom: 10,
+            }}
+          >
+            <Text style={{ fontWeight: "bold", fontSize: 18 }}>
+              {item.title}
+            </Text>
+
+            <Text>{item.desc}</Text>
+
+            <TouchableOpacity
+              onPress={() => deleteTask(item.id)}
+              style={{
+                backgroundColor: "red",
+                marginTop: 10,
+                padding: 8,
+                borderRadius: 5,
+              }}
+            >
+              <Text style={{ color: "white", textAlign: "center" }}>
+                Delete
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+    */
